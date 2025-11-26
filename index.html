@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PizzaCraft-Build Your Pizza</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Fonts & icons -->
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap">
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:FILL@0..1&display=swap">
+
+  <!-- Your Material theme tokens -->
+  <link rel="stylesheet" href="css/light-hc.css">
+  <link rel="stylesheet" href="css/dark-hc.css">
+  <!-- Design system components -->
+  <link rel="stylesheet" href="css/components.css">
+</head>
+
+<!-- start in light mode -->
+<body class="light-high-contrast">
+
+<header class="navbar">
+  <div class="navbar__inner">
+    <a href="#" class="navbar__brand">
+      <span class="material-symbols-rounded">local_pizza</span>
+      PizzaCraft
+    </a>
+    <nav class="navbar__links">
+      <a href="#builder" class="navbar__link">Build</a>
+      <a href="#toppings" class="navbar__link">Toppings</a>
+
+      <!-- THEME TOGGLE BUTTON -->
+      <button class="btn btn--ghost" id="themeToggle" aria-pressed="false">
+        <span class="material-symbols-rounded" id="themeIcon">dark_mode</span>
+        <span id="themeLabel">Dark mode</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <section>
+    <h1 class="display-1">Build your dream pizza.</h1>
+    <p class="subtitle">
+      Choose What size, crust, and toppings you want.  And watch the price update in real time,
+      then place your order with a single click(Not implemented).
+    </p>
+    <div class="hero-chip-row">
+      <span class="hero-chip">All ingredients are locally sourced</span>
+      <span class="hero-chip">Canadian run, Canadian made</span>
+      <span class="hero-chip">Only the best of the best is used on our pizza</span>
+    </div>
+  </section>
+
+  <section id="builder" class="layout">
+    <!-- Left card builder section -->
+    <article class="card">
+      <header class="card__header">
+        <span class="material-symbols-rounded">tune</span>
+        <h2 class="card__title">Pizza Builder</h2>
+        <span class="card__badge">Step 1 to 3</span>
+      </header>
+
+      <form id="pizzaForm">
+        <div class="field">
+          <label for="customerName">Order name</label>
+          <input type="text" id="customerName" placeholder="Who would you like to call your order?">
+        </div>
+
+        <div class="field">
+          <label>1. Choose size</label>
+          <div class="radio-group">
+            <label class="control-label">
+              <input type="radio" name="size" value="Small" data-price="8" checked>
+              Small ($8)
+            </label>
+            <label class="control-label">
+              <input type="radio" name="size" value="Medium" data-price="10">
+              Medium ($10)
+            </label>
+            <label class="control-label">
+              <input type="radio" name="size" value="Large" data-price="20">
+              Large ($20)
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="crustSelect">2. Choose crust</label>
+          <select id="crustSelect" name="crust">
+            <option value="Thin" data-extra="5">Thin crust (+$5)</option>
+            <option value="Regular" data-extra="0" selected>Regular crust</option>
+            <option value="Stuffed" data-extra="8">Stuffed crust (+$8)</option>
+          </select>
+        </div>
+
+        <div class="field" id="toppings">
+          <label>3. Choose toppings <span class="caption">(+ $3 each)</span></label>
+          <div class="checkbox-group">
+            <label class="control-label"><input type="checkbox" name="topping" value="Pepperoni">Pepperoni</label>
+            <label class="control-label"><input type="checkbox" name="topping" value="Mushrooms">Mushrooms</label>
+            <label class="control-label"><input type="checkbox" name="topping" value="Onions">Onions</label>
+            <label class="control-label"><input type="checkbox" name="topping" value="Green Peppers">Green Peppers</label>
+            <label class="control-label"><input type="checkbox" name="topping" value="Black Olives">Black Olives</label>
+            <label class="control-label"><input type="checkbox" name="topping" value="Bacon">Bacon</label>
+            <label class="control-label"><input type="checkbox" name="topping" value="Sausage">Sausage</label>
+            <label class="control-label"><input type="checkbox" name="topping" value="Extra Cheese">Extra Cheese</label>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content: space-between; align-items: center; margin-top: 1.2rem;">
+          <button type="button" class="btn btn--ghost" id="resetBtn">
+            <span class="material-symbols-rounded">restart_alt</span>
+            Reset
+          </button>
+          <button type="submit" class="btn btn--primary">
+            <span class="material-symbols-rounded">shopping_cart</span>
+            Place Order
+          </button>
+        </div>
+      </form>
+    </article>
+
+    <!-- Right card summary section -->
+    <aside class="card">
+      <header class="card__header">
+        <span class="material-symbols-rounded">receipt_long</span>
+        <h2 class="card__title">Order Summary</h2>
+      </header>
+
+      <p class="caption">Your pizza updates as you make changes to the form.</p>
+
+      <p class="caption">Size & crust</p>
+      <p id="summarySizeCrust"><strong>Small</strong> with <strong>Regular</strong> crust</p>
+
+      <p class="caption" style="margin-top:0.75rem;">Toppings</p>
+      <p id="summaryToppings">No extra toppings selected.</p>
+
+      <p class="caption" style="margin-top:0.75rem;">Total</p>
+      <p class="summary-total" id="summaryTotal">$8.00</p>
+
+      <div class="pill">
+        <span class="material-symbols-rounded">verified</span>
+        Live price calculated from your selections
+      </div>
+
+      <p class="caption" style="margin-top:0.75rem;" id="summaryName">
+        Add order name to personalize your order.
+      </p>
+    </aside>
+  </section>
+</main>
+
+<script>
+  /* Pizza logic */
+  const form = document.getElementById('pizzaForm');
+  const customerNameInput = document.getElementById('customerName');
+  const crustSelect = document.getElementById('crustSelect');
+  const resetBtn = document.getElementById('resetBtn');
+
+  const summarySizeCrust = document.getElementById('summarySizeCrust');
+  const summaryToppings = document.getElementById('summaryToppings');
+  const summaryTotal = document.getElementById('summaryTotal');
+  const summaryName = document.getElementById('summaryName');
+
+  function calculateTotal() {
+    let total = 0;
+    const sizeInput = form.querySelector('input[name="size"]:checked');
+    if (sizeInput) total += Number(sizeInput.dataset.price || 0);
+
+    const crustOption = crustSelect.selectedOptions[0];
+    total += Number(crustOption.dataset.extra || 0);
+
+    const toppings = form.querySelectorAll('input[name="topping"]:checked');
+    total += toppings.length * 3;
+    return total;
+  }
+
+  function updateSummary() {
+    const sizeInput = form.querySelector('input[name="size"]:checked');
+    const crustOption = crustSelect.selectedOptions[0];
+    const toppings = form.querySelectorAll('input[name="topping"]:checked');
+    const name = customerNameInput.value.trim();
+
+    const sizeLabel = sizeInput ? sizeInput.value : 'N/A';
+    const crustLabel = crustOption ? crustOption.value : 'N/A';
+
+    summarySizeCrust.innerHTML = `<strong>${sizeLabel}</strong> with <strong>${crustLabel}</strong> crust`;
+
+    if (toppings.length === 0) {
+      summaryToppings.textContent = 'No extra toppings selected.';
+    } else {
+      summaryToppings.textContent = Array.from(toppings).map(t => t.value).join(', ');
+    }
+
+    const total = calculateTotal();
+    summaryTotal.textContent = `$${total.toFixed(2)}`;
+
+    if (name) {
+      summaryName.textContent = `Thanks, ${name}! This pizza will be saved under your given order name.`;
+    } else {
+      summaryName.textContent = 'Add your name to personalize your order.';
+    }
+  }
+
+  form.addEventListener('change', updateSummary);
+  customerNameInput.addEventListener('input', updateSummary);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    updateSummary();
+    alert('Order placed! (Demo only)');
+  });
+
+  resetBtn.addEventListener('click', () => {
+    form.reset();
+    form.querySelector('input[name="size"][value="Small"]').checked = true;
+    crustSelect.value = 'Regular';
+    updateSummary();
+  });
+
+  /* Theme toggle */
+  const body = document.body;
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const themeLabel = document.getElementById('themeLabel');
+
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      body.classList.remove('light-high-contrast');
+      body.classList.add('dark-high-contrast');
+      themeIcon.textContent = 'light_mode';
+      themeLabel.textContent = 'Light mode';
+      themeToggle.setAttribute('aria-pressed', 'true');
+    } else {
+      body.classList.remove('dark-high-contrast');
+      body.classList.add('light-high-contrast');
+      themeIcon.textContent = 'dark_mode';
+      themeLabel.textContent = 'Dark mode';
+      themeToggle.setAttribute('aria-pressed', 'false');
+    }
+    localStorage.setItem('pizza-theme', theme);
+  }
+
+  // click handler
+  themeToggle.addEventListener('click', () => {
+    const currentlyDark = body.classList.contains('dark-high-contrast');
+    applyTheme(currentlyDark ? 'light' : 'dark');
+  });
+
+  // initial theme on launch
+  const storedTheme = localStorage.getItem('pizza-theme');
+  if (storedTheme === 'dark') {
+    applyTheme('dark');
+  } else {
+    applyTheme('light');
+  }
+
+  // summary
+  updateSummary();
+</script>
+</body>
+</html>
